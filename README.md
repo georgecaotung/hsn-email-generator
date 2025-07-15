@@ -1,0 +1,1 @@
+# hsn-email-generator
