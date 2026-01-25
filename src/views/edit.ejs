@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= template ? 'Edit' : 'Create' %> Template</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .tox-tinymce {
+      border: 1px solid #ced4da;
+      min-height: 400px;
+    }
+  </style>
+</head>
+<body class="container mt-5">
+  <h1><%= template ? 'Edit' : 'Create' %> Template</h1>
+  <form id="template-form" action="<%= template ? '/admin/update/' + template._id + '?x-api-key=' + apiKey : '/admin/create?x-api-key=' + apiKey %>" method="POST">
+    <div class="mb-3">
+      <label for="id" class="form-label">Template ID</label>
+      <input type="text" class="form-control" id="id" name="_id" value="<%= template ? template._id : '' %>" <%= template ? 'readonly' : 'required' %>>
+    </div>
+    <div class="mb-3">
+      <label for="subject" class="form-label">Subject (Handlebars supported)</label>
+      <textarea class="form-control" id="subject" name="subject" rows="2" required><%= template ? template.subject : '' %></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="html" class="form-label">HTML Body (Handlebars supported)</label>
+      <% const htmlContent = template ? template.html || '' : ''; %>
+      <textarea id="html" name="html" class="form-control" rows="10"><%- htmlContent %></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/admin?x-api-key=<%= apiKey %>" class="btn btn-secondary">Cancel</a>
+  </form>
+
+  <!-- TinyMCE CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.2/tinymce.min.js"></script>
+  <script>
+    tinymce.init({
+      selector: '#html',
+      plugins: 'code preview fullscreen image table textcolor link lists advlist emoticons hr',
+      toolbar: 'undo redo | formatselect fontselect fontsizeselect | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image table emoticons hr | code preview fullscreen',
+      menubar: 'file edit view insert format tools table',
+      height: 500,
+      resize: true,
+      content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; max-width: 600px; }',
+      setup: function(editor) {
+        editor.on('init', function() {
+          console.log('TinyMCE initialized');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

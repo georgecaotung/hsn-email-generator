@@ -74,7 +74,6 @@ function compileTemplate(templateDoc, data) {
   };
 }
 
-
 function resetTemplateCache() {
   templateCache.clear();
   logWithTimestamp('Template cache has been cleared.');
