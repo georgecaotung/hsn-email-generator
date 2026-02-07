@@ -12,11 +12,9 @@ router.use(authMiddleware);
 // List all templates
 router.get('/', async (req, res) => {
   try {
-    const templates = await listTemplates();
-    res.render('templates', { 
-      templates,
-      apiKey: API_KEY   // ← Pass API key to view
-    });
+    let templates = await listTemplates();
+    if (!templates) templates = [];
+    res.render('templates', { templates, apiKey: API_KEY });
   } catch (err) {
     logWithTimestamp('Error listing templates:', err);
     res.status(500).send('Error listing templates');
@@ -25,10 +23,7 @@ router.get('/', async (req, res) => {
 
 // Form for new template
 router.get('/new', (req, res) => {
-  res.render('edit', { 
-    template: null,
-    apiKey: API_KEY
-  });
+  res.render('edit', { template: null, apiKey: API_KEY });
 });
 
 // Edit form for existing template
@@ -36,10 +31,7 @@ router.get('/edit/:id', async (req, res) => {
   try {
     const template = await getTemplateById(req.params.id);
     if (!template) return res.status(404).send('Template not found');
-    res.render('edit', { 
-      template,
-      apiKey: API_KEY   // ← Pass API key to view
-    });
+    res.render('edit', { template, apiKey: API_KEY });
   } catch (err) {
     logWithTimestamp('Error getting template:', err);
     res.status(500).send('Error getting template');
@@ -49,16 +41,20 @@ router.get('/edit/:id', async (req, res) => {
 // Create template
 router.post('/create', async (req, res) => {
   try {
-    const { _id, subject, html, partials } = req.body;
-    console.log('req.body:', req.body);  // Add before the if (!subject...)
-    if (!subject || subject.trim() === '') {
-      return res.status(400).send('Subject is required and cannot be empty');
+    const { _id, TemplateName, Subject, Content, EmailTypeId, IsActive, SentTypeId, CcUsers, BccUsers } = req.body;
+    if (!_id || !TemplateName || !Subject || !Content || !EmailTypeId || !SentTypeId) {
+      return res.status(400).send('Required fields missing: TemplateCode, TemplateName, Subject, Content, EmailTypeId, SentTypeId');
     }
     const templateData = {
       _id,
-      subject,
-      html,
-      partials: partials ? JSON.parse(partials) : {}
+      TemplateName,
+      Subject,
+      Content,
+      EmailTypeId: parseInt(EmailTypeId),
+      IsActive: IsActive === 'true' || IsActive === true,
+      SentTypeId: parseInt(SentTypeId),
+      CcUsers: CcUsers || null,
+      BccUsers: BccUsers || null
     };
     await createTemplate(templateData);
     res.redirect(`/admin?x-api-key=${API_KEY}`);
@@ -71,15 +67,19 @@ router.post('/create', async (req, res) => {
 // Update template
 router.post('/update/:id', async (req, res) => {
   try {
-    const { subject, html, partials } = req.body;
-    console.log('req.body:', req.body);  // Add before the if (!subject...)
-    if (!subject || subject.trim() === '') {
-      return res.status(400).send('Subject is required and cannot be empty');
+    const { TemplateName, Subject, Content, EmailTypeId, IsActive, SentTypeId, CcUsers, BccUsers } = req.body;
+    if (!TemplateName || !Subject || !Content || !EmailTypeId || !SentTypeId) {
+      return res.status(400).send('Required fields missing: TemplateName, Subject, Content, EmailTypeId, SentTypeId');
     }
     const templateData = {
-      subject,
-      html,
-      partials: partials ? JSON.parse(partials) : {}
+      TemplateName,
+      Subject,
+      Content,
+      EmailTypeId: parseInt(EmailTypeId),
+      IsActive: IsActive === 'true' || IsActive === true,
+      SentTypeId: parseInt(SentTypeId),
+      CcUsers: CcUsers || null,
+      BccUsers: BccUsers || null
     };
     await updateTemplate(req.params.id, templateData);
     res.redirect(`/admin?x-api-key=${API_KEY}`);
@@ -100,5 +100,4 @@ router.post('/delete/:id', async (req, res) => {
   }
 });
 
-// <<<< THIS LINE IS CRITICAL >>>>
 module.exports = router;

@@ -11,30 +11,52 @@
   <table class="table table-striped">
     <thead>
       <tr>
-        <th>ID</th>
+        <th>Code</th>
+        <th>Name</th>
         <th>Subject</th>
+        <th>Email Type</th>
+        <th>Sent Type</th>
+        <th>Active</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
-    <% if (templates && templates.length > 0) { %>
+      <% if (templates && templates.length > 0) { %>
         <% templates.forEach(template => { %>
-        <tr>
+          <tr>
             <td><%= template._id %></td>
-            <td><%= (template.subject || '').substring(0, 50) %>...</td>
+            <td><%= template.TemplateName %></td>
+            <td><%= (template.Subject || '').substring(0, 50) %>...</td>
             <td>
-            <a href="/admin/edit/<%= template._id %>?x-api-key=<%= apiKey %>" class="btn btn-sm btn-warning">Edit</a>
-            <form action="/admin/delete/<%= template._id %>?x-api-key=<%= apiKey %>" method="POST" style="display:inline;">
-                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
-            </form>
+              <% if (template.EmailTypeId === 1) { %>
+                NORMAL
+              <% } else if (template.EmailTypeId === 2) { %>
+                BROADCAST
+              <% } else { %>
+                Unknown
+              <% } %>
             </td>
-        </tr>
+            <td>
+              <% if (template.SentTypeId === 1) { %>
+                SCHEDULE
+              <% } else if (template.SentTypeId === 2) { %>
+                IMMEDIATELY
+              <% } else { %>
+                Unknown
+              <% } %>
+            </td>
+            <td><%= template.IsActive ? 'Yes' : 'No' %></td>
+            <td>
+              <a href="/admin/edit/<%= template._id %>?x-api-key=<%= apiKey %>" class="btn btn-sm btn-warning">Edit</a>
+              <form action="/admin/delete/<%= template._id %>?x-api-key=<%= apiKey %>" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+              </form>
+            </td>
+          </tr>
         <% }) %>
-    <% } else { %>
-        <tr>
-        <td colspan="3">No templates found. Create one to get started!</td>
-        </tr>
-    <% } %>
+      <% } else { %>
+        <tr><td colspan="7">No templates found.</td></tr>
+      <% } %>
     </tbody>
   </table>
 </body>

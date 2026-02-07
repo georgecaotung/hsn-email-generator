@@ -2,6 +2,7 @@ require('../config/env');
 const { MongoClient } = require('mongodb');
 const Handlebars = require('handlebars');
 const { logWithTimestamp } = require('../utils/logger');
+const juice = require('juice');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017';
 const DB_NAME = process.env.DB_NAME || 'email_demo';
@@ -59,18 +60,27 @@ async function renderEmailTemplate(templateId, data) {
 }
 
 function compileTemplate(templateDoc, data) {
-  if (templateDoc.partials) {
-    for (const [key, value] of Object.entries(templateDoc.partials)) {
-      Handlebars.registerPartial(key, value);
-    }
-  }
+  const compiledHtml = Handlebars.compile(templateDoc.Content);
+  const compiledSubject = Handlebars.compile(templateDoc.Subject);
 
-  const compiledHtml = Handlebars.compile(templateDoc.html);
-  const compiledSubject = Handlebars.compile(templateDoc.subject);
+  // Compile raw HTML
+  let html = compiledHtml(data);
+
+  // Inline CSS (with optional reset)
+  html = juice(html, {
+    preserveMediaQueries: true,
+    extraCss: `
+      /* Reset styles for email clients */
+      body { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+      table { border-collapse: collapse; }
+      img { border: 0; }
+      a { color: inherit; }
+    `
+  });
 
   return {
     subject: compiledSubject(data),
-    html: compiledHtml(data)
+    html
   };
 }
 
@@ -83,4 +93,3 @@ module.exports = {
   renderEmailTemplate,
   resetTemplateCache
 };
-
