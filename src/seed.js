@@ -115,6 +115,28 @@ async function seedTemplates() {
       BccUsers: null
     },
     {
+      _id: "CONTAINER_DOWN",
+      TemplateName: "Container Down Alert",
+      Subject: "[HSN Monitor] Container DOWN: {{ContainerName}}",
+      Content: "<div style=\"width:100%;max-width:420px\"><div>Hello,</div><p>Container <strong>{{ContainerName}}</strong> (ID: {{ContainerId}}) has gone <strong style=\"color:red\">DOWN</strong>.</p><p>Please check the server immediately.</p><div>&nbsp;</div><div>Thanks,</div><div><strong>HomeSocialNetwork Team</strong></div></div>",
+      EmailTypeId: 1,
+      IsActive: true,
+      SentTypeId: 2,
+      CcUsers: null,
+      BccUsers: null
+    },
+    {
+      _id: "CONTAINER_RECOVERED",
+      TemplateName: "Container Recovered Alert",
+      Subject: "[HSN Monitor] Container RECOVERED: {{ContainerName}}",
+      Content: "<div style=\"width:100%;max-width:420px\"><div>Hello,</div><p>Container <strong>{{ContainerName}}</strong> (ID: {{ContainerId}}) has <strong style=\"color:green\">RECOVERED</strong> and is back online.</p><div>&nbsp;</div><div>Thanks,</div><div><strong>HomeSocialNetwork Team</strong></div></div>",
+      EmailTypeId: 1,
+      IsActive: true,
+      SentTypeId: 2,
+      CcUsers: null,
+      BccUsers: null
+    },
+    {
       _id: "SOCIAL_POST",
       TemplateName: "Social Post Alert",
       Subject: "New social media post",
