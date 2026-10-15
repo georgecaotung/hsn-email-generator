@@ -107,7 +107,7 @@ async function seedTemplates() {
       _id: "SCRAPE_ERROR",
       TemplateName: "Scrape Error",
       Subject: "Scrape Error {{Branch}}",
-      Content: "<div style=\"width:100%;max-width:420px\"><div>Hello,</div><p>Scrape for&nbsp;<strong>{{Branch}}</strong>&nbsp;  ID: {{Scrape}}  &nbsp;with url {{Url}}</p><div>&nbsp;</div><div>Thanks,</div><div><strong>HomeSocialNetwork Team</strong></div></div>",
+      Content: "<div style=\"width:100%;max-width:420px\"><div>Hello,</div><p>Scrape for&nbsp;<strong>{{Branch}}</strong>&nbsp;  ID: {{Scrape}}  &nbsp;with url {{Url}}</p><p>Reason: {{Error}}</p><div>&nbsp;</div><div>Thanks,</div><div><strong>HomeSocialNetwork Team</strong></div></div>",
       EmailTypeId: 1,
       IsActive: true,
       SentTypeId: 2,
