@@ -27,6 +27,17 @@ async function seedTemplates() {
       BccUsers: "techsupport@homesocialnetwork.com"
     },
     {
+      _id: "AUTH_EXPIRED",
+      TemplateName: "Expired authentication",
+      Subject: "{{BranchName}} - {{SocialPlatform}} connection has expired, reconnect needed",
+      Content: "<div style=\"width:100%;max-width:420px\"><div>Hello,</div><p>The <strong>{{SocialPlatform}}</strong> connection for <strong>{{BranchName}}</strong> has stopped working. The client did not disconnect it: the access expired or was revoked, for example after a password change.</p>{{#if Reason}}<p>Reason given by {{SocialPlatform}}: <em>{{Reason}}</em></p>{{/if}}<p>Posting to {{SocialPlatform}} is paused for this branch until the client reconnects.</p></div>",
+      EmailTypeId: 1,
+      IsActive: true,
+      SentTypeId: 2,
+      CcUsers: null,
+      BccUsers: "techsupport@homesocialnetwork.com"
+    },
+    {
       _id: "AUTH_COMPLETE",
       TemplateName: "Completed Authentication a Social for branch",
       Subject: "{{BranchName}} has give access to {{SocialPlatform}}",
